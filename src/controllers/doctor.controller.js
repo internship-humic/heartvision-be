@@ -51,7 +51,7 @@ class DoctorController {
    */
   static async updateSchedule(req, res, next) {
     try {
-      const scheduleData = req.body;
+      const scheduleData = Array.isArray(req.body) ? req.body : [req.body];
 
       const schedules = await doctorService.updateSchedule(req.user.id, scheduleData);
 

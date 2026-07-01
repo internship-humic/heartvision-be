@@ -145,11 +145,14 @@ class DoctorRepository {
     // Delete old schedules
     await DoctorSchedule.destroy({ where: { doctor_id: doctorId } });
 
-    // Create new schedules
+    // Create new schedules — map camelCase request fields to snake_case model attributes
     const schedules = await DoctorSchedule.bulkCreate(
       scheduleData.map((schedule) => ({
-        ...schedule,
         doctor_id: doctorId,
+        start_date: schedule.startDate || schedule.start_date,
+        end_date: schedule.endDate || schedule.end_date,
+        start_time: schedule.startTime || schedule.start_time,
+        end_time: schedule.endTime || schedule.end_time,
       }))
     );
 
